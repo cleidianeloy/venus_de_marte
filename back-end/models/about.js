@@ -57,17 +57,13 @@ aboutSchema.statics.getSingleton = async function () {
   return doc;
 };
 
-aboutSchema.statics.updateSingleton = async function (data) {
-  const safeData = { ...data };
-  delete safeData.singletonKey;
-  delete safeData._id;
-  delete safeData.id;
+aboutSchema.statics.updateSingleton = async function (data = {}) {
+  const { _id, id, singletonKey, ...safeData } = data;
 
   return this.findOneAndUpdate(
     { singletonKey: 'about-page' },
     {
-      $set: { ...safeData, lastUpdated: new Date() },
-      $setOnInsert: { singletonKey: 'about-page' }
+      ...safeData
     },
     { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
   );

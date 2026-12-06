@@ -1,7 +1,22 @@
 const About = require('../models/about');
-const middleware = require('../utils/middleware');
-const aboutRouter = require('express').Router;
+const aboutRouter = require('express').Router();
 
-aboutRouter.get('/', () => {
+aboutRouter.get('/', async (request, response, next) => {
+  try {
+    const aboutContent = await About.getSingleton();
+    response.json(aboutContent);
+  } catch (err) {
+    next(err);
+  }
+});
 
-})
+aboutRouter.put('/', async (request, response, next) => {
+  try {
+    const aboutContent = await About.updateSingleton(request.body);
+    response.json(aboutContent);
+  } catch (err) {
+    next(err);
+  }
+});
+
+module.exports = aboutRouter;
