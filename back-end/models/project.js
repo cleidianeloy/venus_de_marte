@@ -8,6 +8,10 @@ const projectSchema = new mongoose.Schema({
     photoUrl: {
       type: String, 
       required: true}, 
+    description: {
+      type: String,
+      required: true
+    },
     moreAboutUrl: {
       type: String
     },
