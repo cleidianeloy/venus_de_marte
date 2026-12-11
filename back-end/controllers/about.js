@@ -4,7 +4,7 @@ const aboutRouter = require('express').Router();
 aboutRouter.get('/', async (request, response, next) => {
   try {
     const aboutContent = await About.getSingleton();
-    response.json(aboutContent);
+    response.status(200).json(aboutContent);
   } catch (err) {
     next(err);
   }
@@ -13,7 +13,7 @@ aboutRouter.get('/', async (request, response, next) => {
 aboutRouter.put('/', async (request, response, next) => {
   try {
     const aboutContent = await About.updateSingleton(request.body);
-    response.json(aboutContent);
+    response.status(200).json(aboutContent);
   } catch (err) {
     next(err);
   }
