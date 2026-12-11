@@ -10,6 +10,7 @@ const config = require('./utils/config');
 const contactRouter = require('./controllers/contact');
 const aboutRouter = require('./controllers/about');
 const projectRouter = require('./controllers/project');
+const agendaRouter = require('./controllers/agenda');
 
 const mongoose = require('mongoose');
 mongoose.set('strictQuery', false);
@@ -30,6 +31,7 @@ app.use(middleware.requestLogger)
 app.use('/api/contact', contactRouter);
 app.use('/api/about', aboutRouter);
 app.use('/api/project', projectRouter);
+app.use('/api/agenda', agendaRouter);
 
 app.use(middleware.unknownEndpoint)
 app.use(middleware.errorHandler)
